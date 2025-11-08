@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2>Admin Dashboard — {{ district }}</h2>
+  <div>
+    <a class="btn btn-outline-secondary me-2" href="{{ url_for('admin_change_password') }}">Change Password</a>
+    <a class="btn btn-outline-danger" href="{{ url_for('admin_logout') }}">Logout</a>
+  </div>
+</div>
+
+<div class="row mb-4">
+  <div class="col-md-4">
+    <div class="card p-3">
+      <h5>Analytics</h5>
+      <p>Pending: {{ counts.get('Pending',0) }}</p>
+      <p>In-Progress: {{ counts.get('In-Progress',0) }}</p>
+      <p>Resolved: {{ counts.get('Resolved',0) }}</p>
+    </div>
+  </div>
+  <div class="col-md-8">
+    <div class="card p-3">
+      <h5>Recent reports ({{ reports|length }})</h5>
+      <div class="table-responsive">
+      <table class="table">
+        <thead class="table-light"><tr><th>ID</th><th>Name</th><th>Location</th><th>Status</th><th>Issued</th><th>Action</th></tr></thead>
+        <tbody>
+        {% for r in reports %}
+          <tr>
+            <td>{{ r['id'] }}</td>
+            <td>{{ r['name'] }}</td>
+            <td>{{ r['location'] }}</td>
+            <td>{{ r['status'] }}</td>
+            <td>{{ r['issued_at'] }}</td>
+            <td><a class="btn btn-sm btn-outline-primary" href="{{ url_for('admin_view_report', report_id=r['id']) }}">Open</a></td>
+          </tr>
+        {% else %}
+          <tr><td colspan="6">No reports for your district yet.</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

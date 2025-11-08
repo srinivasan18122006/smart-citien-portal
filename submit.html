@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Submit an Issue</h2>
+<form method="POST" action="{{ url_for('submit_report') }}" enctype="multipart/form-data" class="bg-white p-4 rounded shadow-sm">
+  <div class="mb-3">
+    <label class="form-label">Your Name</label>
+    <input class="form-control" name="name" required>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">District</label>
+    <select class="form-select" name="district" required>
+      <option value="">Select district</option>
+      {% for d in districts %}
+      <option value="{{ d }}">{{ d }}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Location / Landmark</label>
+    <input class="form-control" name="location" id="location_input" required>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Description</label>
+    <textarea class="form-control" name="description" rows="3" required></textarea>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Optional Email (to receive resolved notification)</label>
+    <input class="form-control" name="email" type="email" placeholder="you@example.com">
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Upload images (you can select multiple)</label>
+    <input class="form-control" name="images" type="file" accept="image/*" multiple>
+  </div>
+
+  <!-- Hidden lat/lon fields -->
+  <input type="hidden" name="latitude" id="latitude">
+  <input type="hidden" name="longitude" id="longitude">
+
+  <div class="mb-3">
+    <label class="form-label">Location preview (you must allow browser geolocation)</label>
+    <div id="map_preview" style="height:220px; border-radius:8px; overflow:hidden;">
+      <iframe id="map_iframe" style="width:100%; height:100%; border:0" src=""></iframe>
+    </div>
+  </div>
+
+  <button class="btn btn-success" type="submit">Submit Report</button>
+</form>
+
+<script>
+function getLocation() {
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(function(pos){
+      document.getElementById('latitude').value = pos.coords.latitude;
+      document.getElementById('longitude').value = pos.coords.longitude;
+      document.getElementById('map_iframe').src = "https://maps.google.com/maps?q=" + pos.coords.latitude + "," + pos.coords.longitude + "&z=15&output=embed";
+      document.getElementById('location_input').value = document.getElementById('location_input').value || ("Lat: " + pos.coords.latitude.toFixed(5) + ", Lon: " + pos.coords.longitude.toFixed(5));
+    }, function(err){
+      console.log("Geolocation error:", err);
+    });
+  } else {
+    console.log("Geolocation not supported.");
+  }
+}
+window.onload = getLocation;
+</script>
+{% endblock %}

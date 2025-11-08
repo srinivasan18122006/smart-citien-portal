@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Citizen Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="home">
+  <div class="overlay"></div>
+
+  <header class="hero">
+    <h1>🌆 Smart Citizen Portal</h1>
+    <p>Connecting Citizens and Administrators for a Better Tomorrow</p>
+  </header>
+
+  <main class="center-buttons">
+    <a href="{{ url_for('submit_form') }}" class="btn btn-user">🧍 Citizen Portal</a>
+    <a href="{{ url_for('admin_login') }}" class="btn btn-admin">🛠️ Admin Login</a>
+  </main>
+
+  <footer>
+    <p>© 2025 Smart Citizen Portal | Empowering Smart Governance</p>
+  </footer>
+</body>
+</html>

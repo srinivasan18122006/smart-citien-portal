@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-2">
+  <h3>Report #{{ report['id'] }}</h3>
+  <a class="btn btn-outline-secondary" href="{{ url_for('admin_dashboard') }}">Back</a>
+</div>
+
+<div class="row">
+  <div class="col-md-6">
+    <div class="card p-3 mb-3">
+      <h5>Details</h5>
+      <p><strong>Name:</strong> {{ report['name'] }}</p>
+      <p><strong>District:</strong> {{ report['district'] }}</p>
+      <p><strong>Location:</strong> {{ report['location'] }}</p>
+      <p><strong>Issued at:</strong> {{ report['issued_at'] }}</p>
+      <p><strong>Resolved at:</strong> {{ report['resolved_at'] or '—' }}</p>
+      <p><strong>Email:</strong> {{ report['email'] or '—' }}</p>
+      <p><strong>Status:</strong> <span class="badge bg-info">{{ report['status'] }}</span></p>
+    </div>
+
+    <div class="card p-3">
+      <h5>Update</h5>
+      <form method="POST">
+        <div class="mb-2">
+          <label>Status</label>
+          <select name="status" class="form-select">
+            <option {% if report['status']=='Pending' %}selected{% endif %}>Pending</option>
+            <option {% if report['status']=='In-Progress' %}selected{% endif %}>In-Progress</option>
+            <option {% if report['status']=='Resolved' %}selected{% endif %}>Resolved</option>
+          </select>
+        </div>
+        <div class="mb-2">
+          <label>Notes / Description</label>
+          <textarea class="form-control" name="description" rows="4">{{ report['description'] }}</textarea>
+        </div>
+        <button class="btn btn-success" type="submit">Save changes</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <div class="card p-3 mb-3">
+      <h5>Images</h5>
+      <div class="d-flex flex-wrap gap-2">
+        {% for img in images %}
+          <a href="{{ url_for('uploaded_file', filename=img.split('/',1)[1]) }}" target="_blank">
+            <img src="{{ url_for('uploaded_file', filename=img.split('/',1)[1]) }}" style="height:100px; border-radius:6px;">
+          </a>
+        {% else %}
+          <p>No images uploaded.</p>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="card p-3">
+      <h5>Map preview</h5>
+      {% if report['latitude'] and report['longitude'] %}
+        <iframe style="width:100%; height:300px; border:0;"
+          src="https://maps.google.com/maps?q={{report['latitude']}},{{report['longitude']}}&z=15&output=embed"></iframe>
+      {% else %}
+        <p>No coordinates available.</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}
